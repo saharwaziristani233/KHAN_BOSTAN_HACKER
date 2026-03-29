@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>😱 You are hacked!</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body, html {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      font-family: monospace;
+      background: black;
+      color: lime;
+      text-align: center;
+      overflow: hidden;
+      transition: background 0.2s;
+    }
+    #overlay {
+      position: fixed;
+      top:0;
+      left:0;
+      width:100%;
+      height:100%;
+      background: red;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      color: white;
+      font-size: 50px;
+      font-weight: bold;
+      animation: overlayBlink 0.5s infinite;
+      z-index: 999;
+      display: none;
+      flex-direction: column;
+    }
+    @keyframes overlayBlink {
+      0% {opacity:1;}
+      50% {opacity:0;}
+      100% {opacity:1;}
+    }
+    #hacked {
+      font-size: 40px;
+      color: yellow;
+      animation: blink 1s infinite;
+    }
+    @keyframes blink {
+      0% {opacity:1;}
+      50% {opacity:0;}
+      100% {opacity:1;}
+    }
+    #typing, #friendTyping {
+      font-size: 20px;
+      margin-top:10px;
+      white-space: pre-wrap;
+    }
+    input {
+      padding: 8px;
+      font-size: 16px;
+      margin-top: 20px;
+      border-radius: 5px;
+      border: none;
+      text-align: center;
+    }
+    button {
+      padding: 10px 15px;
+      font-size: 16px;
+      margin-top: 20px;
+      background: lime;
+      border: none;
+      cursor: pointer;
+      color: black;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+<div id="overlay">
+  <div id="hacked">YOU ARE HACKED 😱</div>
+  <div id="typing"></div>
+  <div id="friendTyping"></div>
+</div>
+
+<input type="text" id="friendName" placeholder="اپنا نام لکھیں">
+<br>
+<button onclick="startInteractivePrank()">Start Prank 🔥</button>
+
+<audio id="scarySound" src="https://www.soundjay.com/horror/sounds/horror-1.mp3"></audio>
+
+<script>
+function startInteractivePrank() {
+  var overlay = document.getElementById("overlay");
+  overlay.style.display = "flex";
+
+  // Play scary sound
+  document.getElementById("scarySound").play();
+
+  // Always show your name
+  var message = `🔥 BOSTAN KHAN HACKER 😎🔥\nیہ صرف harmless prank ہے 😂`;
+  var typingEl = document.getElementById("typing");
+  let i=0;
+  function typeLoop() {
+    typingEl.innerHTML = message.substring(0,i);
+    i++;
+    if(i > message.length) i=0;
+    setTimeout(typeLoop,70);
+  }
+  typeLoop();
+
+  // Friend name typing effect
+  var friendName = document.getElementById("friendName").value || "Friend";
+  var friendMessage = `👤 ${friendName} is also caught in the prank! 😈`;
+  var friendEl = document.getElementById("friendTyping");
+  let j=0;
+  function friendTypeLoop() {
+    friendEl.innerHTML = friendMessage.substring(0,j);
+    j++;
+    if(j > friendMessage.length) j=0;
+    setTimeout(friendTypeLoop,70);
+  }
+  friendTypeLoop();
+
+  // Background flashing forever
+  let flashes=0;
+  setInterval(()=>{
+    document.body.style.background = flashes%2===0?'red':'black';
+    flashes++;
+  },200);
+
+  // Hacked text wiggle forever
+  let wiggle=0;
+  setInterval(()=>{
+    document.getElementById("hacked").style.transform = wiggle%2===0?'translateX(5px)':'translateX(-5px)';
+    wiggle++;
+  },50);
+}
+</script>
+
+</body>
+  </html>
